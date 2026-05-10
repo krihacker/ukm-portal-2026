@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بوابة الأستاذ - جامعة قاصدي مرباح</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="dashboard-page" lang="ar">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <img src="/images/logo.jpg" alt="شعار الجامعة" class="brand-logo" />
+      <div class="brand-text">
+        <span class="brand-name">جامعة قاصدي مرباح</span>
+        <span class="brand-sub">ورقلة - بوابة الأستاذ</span>
+      </div>
+    </div>
+
+    <div class="user-card">
+      <div class="user-avatar teacher-av" id="sideUserAvatar">أ</div>
+      <div class="user-info">
+        <p class="user-name" id="sideUserName">---</p>
+        <p class="user-role">أستاذ</p>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showSection('formal', this)">
+        <span class="nav-icon">📚</span><span>الحصص الرسمية</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('makeup', this)">
+        <span class="nav-icon">🔄</span><span>الحصص التعويضية</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('online', this)">
+        <span class="nav-icon">💻</span><span>الحصص الإلكترونية</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('assignments', this)">
+        <span class="nav-icon">📝</span><span>الواجبات</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('support', this)">
+        <span class="nav-icon">🤝</span><span>حصص التدعيم</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('exams', this)">
+        <span class="nav-icon">📋</span><span>الامتحانات</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('guidelines', this)">
+        <span class="nav-icon">💡</span><span>الإرشادات</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('rules', this)">
+        <span class="nav-icon">📜</span><span>قواعد الحصة</span>
+      </a>
+      <a href="#" class="nav-item" onclick="showSection('profile', this)">
+        <span class="nav-icon">👤</span><span>معلوماتي</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-lang">
+      <button class="sidebar-lang-btn active" id="slAr" onclick="setLang('ar')">AR</button>
+      <button class="sidebar-lang-btn" id="slFr" onclick="setLang('fr')">FR</button>
+      <button class="sidebar-lang-btn" id="slEn" onclick="setLang('en')">EN</button>
+    </div>
+
+    <button class="btn-logout" onclick="logout()">
+      <span>🚪</span> <span data-i18n="logout">تسجيل الخروج</span>
+    </button>
+  </aside>
+
+  <button class="mobile-toggle" onclick="toggleSidebar()">☰</button>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="topbar">
+      <div class="topbar-title" id="pageTitle">الحصص الرسمية</div>
+      <div class="topbar-right">
+        <div class="date-badge" id="currentDate"></div>
+      </div>
+    </div>
+
+    <div class="content-area">
+      <div class="welcome-banner teacher-banner">
+        <div class="welcome-text">
+          <h2><span data-i18n="welcomeHi">مرحباً،</span> <span id="welcomeName">---</span>!</h2>
+          <p id="welcomeInfo">---</p>
+        </div>
+        <div class="welcome-img">👨‍🏫</div>
+      </div>
+
+      <div class="loading-overlay" id="loadingOverlay">
+        <div class="spinner"></div>
+        <p data-i18n="loading">جاري تحميل البيانات...</p>
+      </div>
+
+    <div id="dashContent" style="display:none;">
+
+      <!-- === FORMAL SESSIONS === -->
+      <section class="section-panel" id="section-formal">
+        <div class="section-header">
+          <h3><span class="sec-icon">📚</span> الحصص الرسمية</h3>
+        </div>
+        <button class="btn-add" onclick="openModal('formalModal')">+ إضافة حصة رسمية</button>
+        <div class="timetable-wrap">
+          <table class="timetable">
+            <thead><tr><th>المادة</th><th>النوع</th><th>اليوم</th><th>الوقت</th><th>القاعة</th><th>المجموعة</th><th>القسم</th><th>السنة</th><th>حذف</th></tr></thead>
+            <tbody id="formalBody"></tbody>
+          </table>
+          <div class="empty-state" id="formalEmpty" style="display:none;"><span>📚</span><p>لم تضف أي حصة رسمية بعد</p></div>
+        </div>
+      </section>
+
+      <!-- === MAKEUP SESSIONS === -->
+      <section class="section-panel" id="section-makeup" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">🔄</span> الحصص التعويضية</h3></div>
+        <button class="btn-add" onclick="openModal('makeupModal')">+ إضافة حصة تعويضية</button>
+        <div class="cards-grid" id="makeupGrid"></div>
+        <div class="empty-state" id="makeupEmpty" style="display:none;"><span>🔄</span><p>لم تضف أي حصة تعويضية بعد</p></div>
+      </section>
+
+      <!-- === ONLINE SESSIONS === -->
+      <section class="section-panel" id="section-online" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">💻</span> الحصص الإلكترونية</h3></div>
+        <button class="btn-add" onclick="openModal('onlineModal')">+ إضافة حصة إلكترونية</button>
+        <div class="cards-grid" id="onlineGrid"></div>
+        <div class="empty-state" id="onlineEmpty" style="display:none;"><span>💻</span><p>لم تضف أي حصة إلكترونية بعد</p></div>
+      </section>
+
+      <!-- === ASSIGNMENTS === -->
+      <section class="section-panel" id="section-assignments" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">📝</span> الواجبات</h3></div>
+        <button class="btn-add" onclick="openModal('assignModal')">+ إضافة واجب</button>
+        <div class="cards-grid" id="assignGrid"></div>
+        <div class="empty-state" id="assignEmpty" style="display:none;"><span>📝</span><p>لم تضف أي واجب بعد</p></div>
+      </section>
+
+      <!-- === SUPPORT SESSIONS === -->
+      <section class="section-panel" id="section-support" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">🤝</span> حصص التدعيم</h3></div>
+        <button class="btn-add" onclick="openModal('supportModal')">+ إضافة حصة تدعيم</button>
+        <div class="timetable-wrap">
+          <table class="timetable">
+            <thead><tr><th>المادة</th><th>اليوم</th><th>الوقت</th><th>القاعة</th><th>المجموعة</th><th>القسم</th><th>السنة</th><th>حذف</th></tr></thead>
+            <tbody id="supportBody"></tbody>
+          </table>
+          <div class="empty-state" id="supportEmpty" style="display:none;"><span>🤝</span><p>لم تضف أي حصة تدعيم بعد</p></div>
+        </div>
+      </section>
+
+      <!-- === EXAMS === -->
+      <section class="section-panel" id="section-exams" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">📋</span> الامتحانات</h3></div>
+        <button class="btn-add" onclick="openModal('examModal')">+ إضافة امتحان</button>
+        <div class="cards-grid" id="examGrid"></div>
+        <div class="empty-state" id="examEmpty" style="display:none;"><span>📋</span><p>لم تضف أي امتحان بعد</p></div>
+      </section>
+
+      <!-- === GUIDELINES === -->
+      <section class="section-panel" id="section-guidelines" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">💡</span> الإرشادات للطلبة</h3></div>
+        <button class="btn-add" onclick="openModal('guideModal')">+ إضافة إرشاد</button>
+        <div class="cards-grid" id="guideGrid"></div>
+        <div class="empty-state" id="guideEmpty" style="display:none;"><span>💡</span><p>لم تضف أي إرشاد بعد</p></div>
+      </section>
+
+      <!-- === CLASS RULES === -->
+      <section class="section-panel" id="section-rules" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">📜</span> قواعد تسيير الحصة</h3></div>
+        <button class="btn-add" onclick="openModal('rulesModal')">+ إضافة قاعدة</button>
+        <div class="cards-grid" id="rulesGrid"></div>
+        <div class="empty-state" id="rulesEmpty" style="display:none;"><span>📜</span><p>لم تضف أي قاعدة بعد</p></div>
+      </section>
+
+      <!-- === PROFILE === -->
+      <section class="section-panel" id="section-profile" style="display:none;">
+        <div class="section-header"><h3><span class="sec-icon">👤</span> معلومات الأستاذ</h3></div>
+        <div class="profile-card" id="profileCard"></div>
+      </section>
+
+    </div><!-- end dashContent -->
+    </div><!-- end content-area -->
+  </main>
+
+  <!-- ======= MODALS ======= -->
+
+  <!-- Formal Modal -->
+  <div class="modal-overlay" id="formalModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة حصة رسمية</h4><button onclick="closeModal('formalModal')">✕</button></div>
+      <form onsubmit="submitFormal(event)">
+        <div class="form-row">
+          <div class="form-group"><label>المادة</label><input type="text" id="f_subject" placeholder="قواعد البيانات" required /></div>
+          <div class="form-group"><label>نوع الحصة</label>
+            <select id="f_type">
+              <option>محاضرة</option><option>أعمال موجهة</option><option>أعمال تطبيقية</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>اليوم</label>
+            <select id="f_day">
+              <option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option>
+              <option>الأربعاء</option><option>الخميس</option>
+            </select>
+          </div>
+          <div class="form-group"><label>من</label><input type="time" id="f_start" required /></div>
+          <div class="form-group"><label>إلى</label><input type="time" id="f_end" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القاعة</label><input type="text" id="f_room" placeholder="القاعة 5" required /></div>
+          <div class="form-group"><label>المجموعة</label><input type="text" id="f_group" placeholder="مجموعة 1" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="f_dept" placeholder="علوم وتقنيات" required /></div>
+          <div class="form-group"><label>السنة</label>
+            <select id="f_year">
+              <option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option>
+              <option>السنة الرابعة</option><option>السنة الخامسة</option><option>الماستر 1</option><option>الماستر 2</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Makeup Modal -->
+  <div class="modal-overlay" id="makeupModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة حصة تعويضية</h4><button onclick="closeModal('makeupModal')">✕</button></div>
+      <form onsubmit="submitMakeup(event)">
+        <div class="form-row">
+          <div class="form-group"><label>المادة</label><input type="text" id="m_subject" required /></div>
+          <div class="form-group"><label>التاريخ</label><input type="date" id="m_date" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>من</label><input type="time" id="m_start" required /></div>
+          <div class="form-group"><label>إلى</label><input type="time" id="m_end" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القاعة</label><input type="text" id="m_room" required /></div>
+          <div class="form-group"><label>المجموعة</label><input type="text" id="m_group" required /></div>
+        </div>
+        <div class="form-group"><label>السبب</label><input type="text" id="m_reason" placeholder="سبب التعويض..." /></div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="m_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="m_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Online Modal -->
+  <div class="modal-overlay" id="onlineModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة حصة إلكترونية</h4><button onclick="closeModal('onlineModal')">✕</button></div>
+      <form onsubmit="submitOnline(event)">
+        <div class="form-row">
+          <div class="form-group"><label>المادة</label><input type="text" id="o_subject" required /></div>
+          <div class="form-group"><label>التاريخ</label><input type="date" id="o_date" required /></div>
+          <div class="form-group"><label>الوقت</label><input type="time" id="o_start" required /></div>
+        </div>
+        <div class="form-group"><label>رابط الانضمام</label><input type="url" id="o_link" placeholder="https://meet.google.com/..." required /></div>
+        <div class="form-row">
+          <div class="form-group"><label>المنصة</label>
+            <select id="o_platform"><option>Google Meet</option><option>Zoom</option><option>Microsoft Teams</option><option>أخرى</option></select>
+          </div>
+          <div class="form-group"><label>وصف الحصة</label><input type="text" id="o_desc" placeholder="موضوع الحصة..." /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="o_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="o_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Assignment Modal -->
+  <div class="modal-overlay" id="assignModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة واجب</h4><button onclick="closeModal('assignModal')">✕</button></div>
+      <form onsubmit="submitAssign(event)">
+        <div class="form-row">
+          <div class="form-group"><label>عنوان الواجب</label><input type="text" id="a_title" required /></div>
+          <div class="form-group"><label>المادة</label><input type="text" id="a_subject" required /></div>
+        </div>
+        <div class="form-group"><label>وصف الواجب</label><textarea id="a_desc" rows="3" placeholder="اشرح الواجب بالتفصيل..."></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>تاريخ التسليم</label><input type="date" id="a_due" required /></div>
+          <div class="form-group"><label>القسم</label><input type="text" id="a_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="a_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Support Modal -->
+  <div class="modal-overlay" id="supportModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة حصة تدعيم</h4><button onclick="closeModal('supportModal')">✕</button></div>
+      <form onsubmit="submitSupport(event)">
+        <div class="form-row">
+          <div class="form-group"><label>المادة</label><input type="text" id="sp_subject" required /></div>
+          <div class="form-group"><label>اليوم</label>
+            <select id="sp_day"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>من</label><input type="time" id="sp_start" required /></div>
+          <div class="form-group"><label>إلى</label><input type="time" id="sp_end" required /></div>
+          <div class="form-group"><label>القاعة</label><input type="text" id="sp_room" required /></div>
+          <div class="form-group"><label>المجموعة</label><input type="text" id="sp_group" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="sp_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="sp_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Exam Modal -->
+  <div class="modal-overlay" id="examModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة امتحان</h4><button onclick="closeModal('examModal')">✕</button></div>
+      <form onsubmit="submitExam(event)">
+        <div class="form-row">
+          <div class="form-group"><label>المادة</label><input type="text" id="e_subject" required /></div>
+          <div class="form-group"><label>نوع الامتحان</label>
+            <select id="e_type"><option>امتحان تجريبي</option><option>الامتحان النهائي</option><option>اختبار</option><option>فرض</option></select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>التاريخ</label><input type="date" id="e_date" required /></div>
+          <div class="form-group"><label>من</label><input type="time" id="e_start" required /></div>
+          <div class="form-group"><label>إلى</label><input type="time" id="e_end" required /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القاعة</label><input type="text" id="e_room" required /></div>
+          <div class="form-group"><label>المدة</label><input type="text" id="e_dur" placeholder="ساعتان" /></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="e_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="e_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Guideline Modal -->
+  <div class="modal-overlay" id="guideModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة إرشاد للطلبة</h4><button onclick="closeModal('guideModal')">✕</button></div>
+      <form onsubmit="submitGuide(event)">
+        <div class="form-group"><label>عنوان الإرشاد</label><input type="text" id="g_title" required /></div>
+        <div class="form-group"><label>المحتوى</label><textarea id="g_content" rows="5" required></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="g_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="g_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rules Modal -->
+  <div class="modal-overlay" id="rulesModal">
+    <div class="modal-box">
+      <div class="modal-header"><h4>إضافة قواعد تسيير الحصة</h4><button onclick="closeModal('rulesModal')">✕</button></div>
+      <form onsubmit="submitRules(event)">
+        <div class="form-row">
+          <div class="form-group"><label>عنوان القواعد</label><input type="text" id="r_title" required /></div>
+          <div class="form-group"><label>المادة</label><input type="text" id="r_subject" placeholder="عام" /></div>
+        </div>
+        <div class="form-group"><label>القواعد</label><textarea id="r_content" rows="6" placeholder="1. القاعدة الأولى&#10;2. القاعدة الثانية..." required></textarea></div>
+        <div class="form-row">
+          <div class="form-group"><label>القسم</label><input type="text" id="r_dept" required /></div>
+          <div class="form-group"><label>السنة</label><select id="r_year"><option>السنة الأولى</option><option>السنة الثانية</option><option>السنة الثالثة</option><option>السنة الرابعة</option><option>الماستر 1</option><option>الماستر 2</option></select></div>
+        </div>
+        <button type="submit" class="btn-submit">💾 حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/teacher.js"></script>
+</body>
+</html>

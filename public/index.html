@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>بوابة جامعة قاصدي مرباح - ورقلة</title>
+  <meta name="description" content="البوابة الإلكترونية لجامعة قاصدي مرباح ورقلة"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/style.css"/>
+</head>
+<body class="login-page" lang="ar">
+
+<!-- ===== TOP BAR ===== -->
+<header class="login-topbar">
+  <div class="topbar-left">
+    <img src="/images/logo.jpg" alt="شعار الجامعة" class="topbar-logo"/>
+    <div class="topbar-univ">
+      <span class="topbar-univ-ar">جامعة قاصدي مرباح - ورقلة</span>
+      <span class="topbar-univ-fr">Université Kasdi Merbah - Ouargla</span>
+      <span class="topbar-univ-en">Kasdi Merbah University - Ouargla</span>
+    </div>
+  </div>
+  <div class="lang-switcher">
+    <button class="lang-btn active" id="langAr" onclick="setLang('ar')">عربية</button>
+    <button class="lang-btn" id="langFr" onclick="setLang('fr')">Français</button>
+    <button class="lang-btn" id="langEn" onclick="setLang('en')">English</button>
+  </div>
+</header>
+
+<div class="login-strip"></div>
+
+<!-- ===== MAIN ===== -->
+<main class="login-main">
+  <div class="login-container">
+
+    <!-- INFO PANEL -->
+    <div class="login-info">
+      <div class="info-logo-wrap">
+        <img src="/images/logo.jpg" alt="شعار الجامعة" class="info-logo"/>
+      </div>
+      <div class="info-title" id="infoTitle">جامعة قاصدي مرباح</div>
+      <div class="info-subtitle" id="infoSubtitle">ورقلة — الجزائر</div>
+      <div class="info-divider"></div>
+      <div class="info-desc" id="infoDesc">البوابة الإلكترونية الأكاديمية<br/>للأساتذة والطلبة</div>
+      <div class="info-stats">
+        <div class="stat-item">
+          <span class="stat-num">+40</span>
+          <span class="stat-lbl" id="statSpec">تخصص</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">+20k</span>
+          <span class="stat-lbl" id="statStudent">طالب</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">+800</span>
+          <span class="stat-lbl" id="statTeacher">أستاذ</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FORM PANEL -->
+    <div class="login-form-panel">
+      <div class="form-header">
+        <div class="form-header-top">
+          <h1 class="form-title" id="formTitle">تسجيل الدخول</h1>
+          <span class="welcome-flag">🎓</span>
+        </div>
+        <p class="form-sub" id="formSub">مرحباً بك في البوابة الأكاديمية</p>
+      </div>
+
+      <!-- Role -->
+      <div class="role-label" id="roleLabel">اختر نوع المستخدم</div>
+      <div class="role-selector">
+        <label class="role-opt selected" id="roleStudent">
+          <input type="radio" name="role" value="student" checked onchange="setRole('student')"/>
+          <span class="role-opt-icon">🎓</span>
+          <span class="role-opt-label" id="labelStudent">طالب</span>
+        </label>
+        <label class="role-opt" id="roleTeacher">
+          <input type="radio" name="role" value="teacher" onchange="setRole('teacher')"/>
+          <span class="role-opt-icon">👨‍🏫</span>
+          <span class="role-opt-label" id="labelTeacher">أستاذ</span>
+        </label>
+      </div>
+
+      <form id="loginForm" onsubmit="doLogin(event)">
+        <input type="hidden" id="roleInput" value="student"/>
+
+        <!-- Email -->
+        <div class="field-group">
+          <label class="field-label" id="labelEmail">البريد الإلكتروني</label>
+          <div class="field-input-wrap">
+            <span class="field-icon">✉</span>
+            <input class="field-input" type="email" id="email" placeholder="example@ukm.dz" required/>
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="field-group">
+          <label class="field-label" id="labelPassword">كلمة المرور</label>
+          <div class="field-input-wrap">
+            <span class="field-icon">🔒</span>
+            <input class="field-input" type="password" id="password" placeholder="••••••••" required/>
+            <button type="button" class="toggle-pass" onclick="togglePass()">👁</button>
+          </div>
+        </div>
+
+        <div class="error-box" id="loginError"></div>
+
+        <button type="submit" class="btn-login" id="loginBtn">
+          <span class="btn-text" id="btnText">دخول</span>
+        </button>
+      </form>
+
+      <!-- Demo accounts -->
+      <div class="demo-section">
+        <div class="demo-label" id="demoLabel">⬤ حسابات تجريبية للاختبار:</div>
+        <div class="demo-btns">
+          <button class="demo-btn-classic" onclick="fillDemo('student')" id="demoStudentBtn">
+            🎓 <span id="demoStudent">طالب تجريبي</span>
+          </button>
+          <button class="demo-btn-classic" onclick="fillDemo('teacher')" id="demoTeacherBtn">
+            👨‍🏫 <span id="demoTeacher">أستاذ تجريبي</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer class="login-footer" id="footerText">
+  جامعة قاصدي مرباح — ورقلة &copy; 2026 | Université Kasdi Merbah — Ouargla
+</footer>
+
+<script src="/js/auth.js"></script>
+</body>
+</html>

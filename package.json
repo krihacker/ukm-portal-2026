@@ -13,5 +13,8 @@
     "bcryptjs": "^2.4.3",
     "express-session": "^1.17.3",
     "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": "20.x"
   }
 }
